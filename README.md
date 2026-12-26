@@ -52,10 +52,10 @@ The [user guide](docs/WIKI.md) explains every control, how prices are worked out
 Install it with this manifest link:
 
 ```
-https://raw.githubusercontent.com/brunocalado/sf2e-store/main/module.json
+https://github.com/brunocalado/sf2e-store/releases/latest/download/module.json
 ```
 
-It needs Foundry VTT v14, the Starfinder 2e system 1.7.2 or later and the SF2e Toolkit module, which holds the colors, fonts and chat card of the SF2e modules.
+It needs Foundry VTT v14, the Starfinder 2e system 1.7.2 or later and the [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module, which holds the colors, fonts and chat card of the SF2e modules.
 
 ## For developers
 
@@ -64,5 +64,12 @@ It needs Foundry VTT v14, the Starfinder 2e system 1.7.2 or later and the SF2e T
 
 ## License and credits
 
-- The code is under the GNU General Public License version 3.
-- The module ships no fonts or art of its own. [docs/ASSETS.md](docs/ASSETS.md) says where what you see comes from.
+The module's code is licensed under the GNU General Public License version 3. See [LICENSE](LICENSE).
+
+The module ships no fonts, art or sounds. [docs/ASSETS.md](docs/ASSETS.md) says where what you see comes from.
+
+It also ships no rules text: the items, their prices and their descriptions are read from the Starfinder 2e system installed in your world, and stay under that system's own licenses.
+
+SF2e Store uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Community Use Policy ([paizo.com/licenses/communityuse](https://paizo.com/licenses/communityuse)). We are expressly prohibited from charging you to use or access this content. SF2e Store is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit [paizo.com](https://paizo.com).
+
+To contact the author, open an issue at [github.com/brunocalado/sf2e-store](https://github.com/brunocalado/sf2e-store/issues).

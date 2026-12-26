@@ -18,13 +18,13 @@ How to use SF2e Store, for the GM and for the players.
 
 ## Install
 
-You need Foundry VTT v14, the Starfinder 2e system (`sf2e`) 1.7.2 or later and the SF2e Toolkit module, which holds the colors, fonts and chat card of the SF2e modules.
+You need Foundry VTT v14, the Starfinder 2e system (`sf2e`) 1.7.2 or later and the [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module, which holds the colors, fonts and chat card of the SF2e modules.
 
 1. In Foundry's setup screen, open **Add-on Modules** and click **Install Module**.
 2. Paste this manifest link:
 
    ```
-   https://raw.githubusercontent.com/brunocalado/sf2e-store/main/module.json
+   https://github.com/brunocalado/sf2e-store/releases/latest/download/module.json
    ```
 
 3. Launch your world, open **Manage Modules** and enable **SF2e Store**.
