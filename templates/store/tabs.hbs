@@ -1,0 +1,5 @@
+<nav class="store-tabs sf-tabs">
+  {{#each tabs}}
+  <button type="button" class="{{#if active}}active{{/if}}" data-action="showTab" data-tab="{{id}}">{{label}}</button>
+  {{/each}}
+</nav>

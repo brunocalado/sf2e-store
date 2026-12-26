@@ -1,0 +1,36 @@
+<header class="store-header">
+  {{#if gm}}
+  <div class="header-left">
+    <span class="sf-select">
+      <select name="store" aria-label="Store">
+        {{#each gm.stores}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+      <i class="fa-solid fa-chevron-down" inert></i>
+    </span>
+    <button type="button" class="sf-btn is-quiet" data-action="editStore"><i class="fa-solid fa-pen-to-square" inert></i> Edit</button>
+  </div>
+  <div class="header-right">
+    {{#if gm.audience}}<span class="audience sf-state is-current"><i class="fa-solid fa-eye" inert></i><span>Shown to {{gm.audience}}</span></span>{{/if}}
+    <label>Show to
+      <span class="sf-select">
+        <select name="target">
+          {{#each gm.targets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        <i class="fa-solid fa-chevron-down" inert></i>
+      </span>
+    </label>
+    <button type="button" class="sf-btn is-primary" data-action="showStore"><i class="fa-solid fa-eye" inert></i> Show</button>
+    <button type="button" class="sf-btn" data-action="closeStore" {{#unless gm.audience}}disabled{{/unless}}><i class="fa-solid fa-eye-slash" inert></i> Close</button>
+  </div>
+  {{else}}
+  <div class="header-left"><strong>{{storeName}}</strong></div>
+  <div class="header-right">
+    {{#if trader}}
+    <span>{{trader.name}}</span>
+    <strong class="credits"><i class="fa-solid fa-coins" inert></i> {{trader.credits}} credits</strong>
+    {{else}}
+    <span>Assign a character to buy</span>
+    {{/if}}
+  </div>
+  {{/if}}
+</header>

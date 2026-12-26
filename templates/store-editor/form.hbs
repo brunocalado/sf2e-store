@@ -1,0 +1,49 @@
+<div class="editor-form">
+  <label class="editor-name sf-field"><span class="sf-label">Name</span>
+    <input type="text" class="sf-input" name="name" value="{{store.name}}" required pattern=".*\S.*" title="A name" autocomplete="off">
+  </label>
+
+  <fieldset class="editor-categories">
+    <legend>Categories</legend>
+    {{#each tabs}}
+    <div>
+      <strong>{{label}}</strong>
+      {{#each categories}}
+      <label class="sf-check-row"><input type="checkbox" class="sf-check" name="categories" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}</label>
+      {{/each}}
+    </div>
+    {{/each}}
+  </fieldset>
+
+  <fieldset class="editor-rarities">
+    <legend>Rarities</legend>
+    {{#each rarities}}
+    <label class="sf-check-row"><input type="checkbox" class="sf-check" name="rarities" value="{{id}}" {{#if checked}}checked{{/if}}> {{label}}</label>
+    {{/each}}
+  </fieldset>
+
+  <div class="editor-numbers">
+    <label class="sf-field"><span class="sf-label">Maximum level</span>
+      <input type="number" class="sf-input" name="maxLevel" value="{{store.maxLevel}}" min="0" max="20" step="1" required>
+    </label>
+    <label class="sf-field"><span class="sf-label">Price multiplier</span>
+      <input type="number" class="sf-input" name="multiplier" value="{{store.multiplier}}" min="0" step="any" required>
+    </label>
+    <label class="sf-field"><span class="sf-label">Pays for items (%)</span>
+      <input type="number" class="sf-input" name="sellPercent" value="{{sellPercent}}" min="0" max="100" step="1" required>
+    </label>
+    <label class="sf-field"><span class="sf-label">Sale discount (%)</span>
+      <input type="number" class="sf-input" name="salePercent" value="{{salePercent}}" min="0" max="100" step="1" required>
+    </label>
+  </div>
+  <p class="hint sf-hint">Prices you type on an item ignore the multiplier. At 0% the store buys nothing.</p>
+
+  {{!-- Save is written first so that it is the first one Tab reaches; the strip shows it last. --}}
+  <footer class="sf-foot">
+    <button type="submit" class="sf-btn is-primary"><i class="fa-solid fa-floppy-disk" inert></i> Save</button>
+    <button type="button" class="sf-btn" data-action="newStore"><i class="fa-solid fa-plus" inert></i> New</button>
+    <button type="button" class="sf-btn" data-action="duplicateStore"><i class="fa-solid fa-copy" inert></i> Duplicate</button>
+    <button type="button" class="sf-btn" data-action="deleteStore" {{#if isLast}}disabled{{/if}}><i class="fa-solid fa-trash" inert></i> Delete</button>
+    <button type="button" class="sf-btn is-quiet" data-action="restoreStores"><i class="fa-solid fa-rotate-left" inert></i> Restore ready-made stores</button>
+  </footer>
+</div>

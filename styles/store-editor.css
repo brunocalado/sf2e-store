@@ -1,0 +1,67 @@
+/*!
+ * SF2e Store
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+.sf2e-store.store-editor {
+  & .editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  & fieldset {
+    margin: 0;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  & legend {
+    padding: 0 var(--space-2);
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & .editor-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+
+    & div {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: var(--space-1);
+    }
+
+    & strong {
+      color: var(--text-1);
+      font-weight: 600;
+    }
+  }
+
+  & .editor-rarities {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  & .editor-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  & .hint {
+    margin: 0;
+  }
+}

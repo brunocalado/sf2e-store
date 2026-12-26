@@ -1,0 +1,42 @@
+{
+  "id": "sf2e-store",
+  "title": "SF2e Store",
+  "description": "A store window for Starfinder 2e: search, consult, buy and sell the system's official equipment.",
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "Mestre Digital",
+      "url": "http://youtube.com/@mestredigital"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.7.2",
+          "verified": "1.7.2"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "sf2e-toolkit",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/store-app.css",
+    "styles/store-editor.css",
+    "styles/trade.css"
+  ]
+}

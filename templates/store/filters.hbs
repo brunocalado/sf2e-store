@@ -1,0 +1,26 @@
+<search class="store-filters">
+  <label class="sf-search">
+    <i class="fa-solid fa-magnifying-glass" inert></i>
+    <input type="text" class="sf-input" name="search" value="{{search}}" placeholder="Search every tab by name or trait" aria-label="Search every tab by name or trait" autocomplete="off">
+  </label>
+  <button type="button" class="icon-button sf-btn is-quiet is-icon" data-action="clearSearch" data-tooltip aria-label="Clear search">
+    <i class="fa-solid fa-xmark" inert></i>
+  </button>
+  <label><span class="sf-label">Level</span>
+    <input type="number" class="sf-input" name="min" value="{{levels.min}}" min="0" max="20" step="1" placeholder="0" aria-label="Minimum level">
+  </label>
+  <label><span class="sf-label">to</span>
+    <input type="number" class="sf-input" name="max" value="{{levels.max}}" min="0" max="20" step="1" placeholder="20" aria-label="Maximum level">
+  </label>
+  {{#if gm}}
+  <button type="button" class="sf-btn is-quiet is-icon" data-action="hideListed" data-tooltip aria-label="Hide everything listed">
+    <i class="fa-solid fa-eye-slash" inert></i>
+  </button>
+  <button type="button" class="sf-btn is-quiet is-icon" data-action="showListed" data-tooltip aria-label="Show everything listed">
+    <i class="fa-solid fa-eye" inert></i>
+  </button>
+  {{/if}}
+  {{#if trader}}
+  <label class="sf-check-row"><input type="checkbox" class="sf-check" name="affordable" {{#if affordable}}checked{{/if}}> Can afford</label>
+  {{/if}}
+</search>

@@ -1,0 +1,52 @@
+<li class="store-row sf-row {{#if isHidden}}hidden-row{{/if}} {{#if isOnSale}}sale-row{{/if}}" data-row {{#if itemId}}data-item="{{itemId}}"{{else}}data-key="{{key}}" data-option="{{optionKey}}"{{/if}}>
+  <button type="button" class="item-image sf-btn" data-action="openItem" data-tooltip="Open the item's sheet" aria-label="Open the item's sheet">
+    <img src="{{img}}" alt="" width="36" height="36" loading="lazy">
+  </button>
+  <div class="item-text">
+    <span class="item-name">{{name}}</span>
+    <span class="item-stats">{{stats}}</span>
+  </div>
+  {{!-- Always here, so that a row without a sale or a rarity keeps its other cells in their columns. --}}
+  <div class="item-marks">
+    {{#if isOnSale}}<span class="sale-badge sf-state is-current"><i class="fa-solid fa-tag" inert></i>Sale{{#if gm}} <span class="mono">{{price}}</span>{{/if}}</span>{{/if}}
+    {{#if rarity}}<span class="item-rarity sf-tag {{rarity}}"><span class="dot" style="--sf-dot: var(--rarity-{{rarity}})"></span>{{rarityLabel}}</span>{{/if}}
+  </div>
+  <span class="item-level">Level {{level}}</span>
+  <span class="item-grade">
+    {{#if grades}}
+    <span class="sf-select">
+      <select id="sf2e-store-grade-{{key}}" name="grade" aria-label="Grade">
+        {{#each grades}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <i class="fa-solid fa-chevron-down" inert></i>
+    </span>
+    {{/if}}
+  </span>
+  {{#if gm}}
+  <label class="item-price {{#if gm.isTyped}}typed{{/if}} {{#unless price}}no-price{{/unless}}">
+    <i class="fa-solid fa-coins" inert></i>
+    <input type="number" class="sf-input" id="sf2e-store-price-{{key}}" name="price" value="{{gm.fullPrice}}" min="1" step="1" placeholder="No price" aria-label="Price in credits">
+    {{#if per}}<small>for {{per}}</small>{{/if}}
+  </label>
+  <div class="gm-controls">
+    <button type="button" id="sf2e-store-sale-{{key}}" class="sf-btn is-quiet is-icon {{#if isOnSale}}active{{/if}}" data-action="toggleSale" data-tooltip aria-pressed="{{#if isOnSale}}true{{else}}false{{/if}}" aria-label="{{#if isOnSale}}End the sale{{else}}Put on sale{{/if}}">
+      <i class="fa-solid fa-tag" inert></i>
+    </button>
+    <button type="button" id="sf2e-store-hidden-{{key}}" class="sf-btn is-quiet is-icon {{#if isHidden}}active{{/if}}" data-action="toggleHidden" data-tooltip aria-pressed="{{#if isHidden}}true{{else}}false{{/if}}" aria-label="{{#if isHidden}}Show to players{{else}}Hide from players{{/if}}">
+      <i class="fa-solid {{#if isHidden}}fa-eye-slash{{else}}fa-eye{{/if}}" inert></i>
+    </button>
+    {{#if gm.canReset}}
+    <button type="button" class="sf-btn is-quiet is-icon" data-action="resetRow" data-tooltip aria-label="Undo what was changed on this item in this store">
+      <i class="fa-solid fa-rotate-left" inert></i>
+    </button>
+    {{/if}}
+  </div>
+  {{else}}
+  <span class="item-price {{#if tooDear}}too-dear{{/if}}"><i class="fa-solid {{#if tooDear}}fa-lock{{else}}fa-coins{{/if}}" inert></i> {{#if isOnSale}}<s>{{fullPrice}}</s> {{/if}}{{price}}{{#if per}} <small>for {{per}}</small>{{/if}}</span>
+  {{#if canBuy}}
+  <button type="button" class="trade-button buy sf-btn is-small" data-action="buy" {{#if tooDear}}disabled{{/if}}>Buy</button>
+  {{else if canSell}}
+  <button type="button" class="trade-button sell sf-btn is-small" data-action="sell" {{#if hasContents}}disabled{{/if}}>{{#if hasContents}}Empty it first{{else}}Sell{{/if}}</button>
+  {{/if}}
+  {{/if}}
+</li>

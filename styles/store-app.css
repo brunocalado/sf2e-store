@@ -1,0 +1,350 @@
+/*!
+ * SF2e Store
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/* The store has no palette of its own. The tokens, the fonts and the shared components (the frame, buttons,
+   fields, tabs, tags, chips and the row itself) come from SF2e Toolkit. What is here lays them out and draws
+   the cells of a row. */
+.sf2e-store.store-app {
+  min-width: 800px;
+
+  & .window-content {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  /* ---- Header ---- */
+
+  & .store-header {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-divider);
+  }
+
+  & .header-left {
+    flex: 0 1 auto;
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-1);
+    font-family: var(--font-heading);
+    font-size: 16px;
+
+    & .sf-select {
+      flex: 0 1 190px;
+      min-width: 0;
+    }
+  }
+
+  & .header-right {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    & label {
+      flex: 0 1 auto;
+      min-width: 150px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+    }
+
+    & .sf-select {
+      flex: 0 1 140px;
+      min-width: 0;
+    }
+  }
+
+  /* Long names are cut short in the header, so that Show and Close are never pushed out. */
+  & .store-header select {
+    text-overflow: ellipsis;
+  }
+
+  & .audience {
+    min-width: 0;
+
+    & span {
+      overflow: hidden;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+    }
+  }
+
+  & .credits {
+    margin-left: var(--space-2);
+    color: var(--text-1);
+    font-family: var(--font-data);
+    font-weight: 500;
+
+    & i {
+      color: var(--text-2);
+    }
+  }
+
+  /* ---- Tabs ---- */
+
+  /* Nine tabs in one line at the window's own width, and in two when it is made narrower: none is ever
+     out of sight. */
+  & .store-tabs {
+    flex: none;
+    flex-wrap: wrap;
+
+    & button {
+      padding-inline: 9px;
+    }
+  }
+
+  /* ---- Filters ---- */
+
+  & .store-filters {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-divider);
+
+    & label:not(.sf-search) {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+    }
+
+    & .sf-search {
+      flex: 1;
+    }
+
+    & input[type="number"] {
+      width: 52px;
+      text-align: center;
+    }
+
+    & .sf-check-row {
+      margin-left: var(--space-2);
+    }
+  }
+
+  /* ---- List ---- */
+
+  & .store-rows {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: var(--space-3);
+    scrollbar-width: thin;
+
+    & h2 {
+      margin: var(--space-4) var(--space-3) 0;
+      border: none;
+      color: var(--text-1);
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    & h3 {
+      margin: var(--space-4) var(--space-3) var(--space-2);
+      border: none;
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Only the name's column grows. The others are as wide as their cell, which sets its own width, so they
+       line up from row to row although each row is a grid of its own. */
+    & ul {
+      --sf-cols: 38px minmax(0, 1fr) repeat(5, auto);
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-divider);
+      list-style: none;
+    }
+
+    & .notice {
+      margin: var(--space-3);
+    }
+  }
+
+  /* ---- Row ---- */
+
+  & .store-row {
+    margin: 0;
+    padding-block: var(--space-1);
+  }
+
+  & .sale-row {
+    background: var(--bg-card);
+
+    &:hover {
+      background: var(--bg-raised);
+    }
+  }
+
+  /* The picture is a button, so it takes a button's cut corner. */
+  & .item-image {
+    --sf-fill: var(--bg-raised);
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    & img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      border: none;
+      object-fit: contain;
+      clip-path: polygon(0 0, calc(100% - var(--sf-cut) + 0.6px) 0, 100% calc(var(--sf-cut) - 0.6px), 100% 100%, 0 100%);
+    }
+  }
+
+  & .item-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  & .item-name {
+    color: var(--text-1);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  & .item-stats {
+    overflow: hidden;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 13px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .item-marks {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  & .item-level {
+    width: 68px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Takes its room even without a selector, so that the columns line up. */
+  & .item-grade {
+    width: 128px;
+  }
+
+  & .item-price {
+    min-width: 104px;
+    color: var(--text-1);
+    font-family: var(--font-data);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+
+    & i {
+      color: var(--text-2);
+      font-size: 12px;
+    }
+
+    /* What keeps the item from being bought is marked on the icon: the price stays readable. */
+    &.too-dear i {
+      color: var(--pending);
+    }
+
+    & small {
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    & s {
+      color: var(--text-2);
+      font-weight: 400;
+    }
+  }
+
+  /* ---- What only the GM sees on a row ---- */
+
+  /* Dimmed as something that is off, but no further than what keeps its text at 7:1. */
+  & .hidden-row {
+    opacity: 0.75;
+    outline: 1px dashed var(--fill-planned);
+    outline-offset: -1px;
+  }
+
+  & label.item-price {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 142px;
+    padding-left: var(--space-2);
+    border-left: 3px solid transparent;
+
+    & input {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+    }
+
+    &.no-price input {
+      border-style: dashed;
+    }
+
+    &.typed {
+      border-left-color: var(--accent);
+    }
+  }
+
+  /* Room for the three, so that the columns stay in line on the rows without a reset. */
+  & .gm-controls {
+    display: flex;
+    gap: var(--space-1);
+    width: 104px;
+
+    & .active i {
+      color: var(--accent);
+    }
+  }
+
+  & .trade-button {
+    min-width: 58px;
+
+    /* Wide enough for "Empty it first", so that the prices stay in one column. */
+    &.sell {
+      min-width: 120px;
+    }
+  }
+
+  /* One trade at a time: StoreApp ignores the clicks, and this says so. */
+  &.trading .trade-button {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

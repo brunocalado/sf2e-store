@@ -1,0 +1,17 @@
+<section class="store-rows">
+  {{#if loading}}
+  <p class="notice sf-empty"><i class="fa-solid fa-spinner fa-spin" inert></i> Loading the equipment...</p>
+  {{else}}
+  {{#each sections}}
+  {{#if title}}<h2>{{title}}</h2>{{/if}}
+  {{#each groups}}
+  <h3>{{label}}</h3>
+  <ul>
+    {{#each rows}}{{> "modules/sf2e-store/templates/store/row.hbs"}}{{/each}}
+  </ul>
+  {{/each}}
+  {{else}}
+  <p class="notice sf-empty">{{empty}}</p>
+  {{/each}}
+  {{/if}}
+</section>

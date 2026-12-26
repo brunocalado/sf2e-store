@@ -1,0 +1,68 @@
+# SF2e Store
+
+When the party goes shopping, the game stops while everyone looks up prices and edits credits by hand.
+
+SF2e Store opens a shop window on the players' screens with the official Starfinder 2e equipment. They search, buy and sell from their own character, and the credits and items change on the sheet.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
+
+**[Read the user guide](docs/WIKI.md)**
+
+## What it does
+
+### For the players
+
+Players browse the equipment by category, search it by name, and filter it by level or by what their character can afford. An item with several grades takes one row, with a selector that updates the level, price and stats. Clicking an item's image opens its sheet.
+
+When they buy, the credits leave the character and the item goes into the inventory. They can also sell what they own, at half price by default. Each trade is recorded in the chat.
+
+### For the GM
+
+The GM chooses which store is open and shows it to everyone or to a single player. Changes to a store reach the players' windows right away.
+
+In each store, the GM can:
+
+- hide an item, put it on sale or type a new price for it
+- choose the categories, rarities and maximum level it sells
+- raise or lower all prices with a multiplier
+- set how much it pays for the characters' items
+
+Stores can also be created, duplicated and deleted.
+
+### The ready-made stores
+
+- General Store: common items of every category.
+- Arms Dealer: weapons, grenades, ammunition, armor, shields and upgrades.
+- Augmentation Clinic: augmentations and medical items.
+- Magic Shop: magic items, spell gems and amps.
+- Black Market: uncommon and rare items of every category, at 1.5 times the normal price.
+
+## Quick start
+
+1. Assign a character to each player who will buy or sell.
+2. Open the **Items** tab in the sidebar and click **Store**.
+3. Pick a store in the list at the top.
+4. Choose who sees it in **Show to** and click **Show**.
+5. Click **Close** when the shopping is over.
+
+The [user guide](docs/WIKI.md) explains every control, how prices are worked out and how to open a store from a macro.
+
+## Installation
+
+Install it with this manifest link:
+
+```
+https://raw.githubusercontent.com/brunocalado/sf2e-store/main/module.json
+```
+
+It needs Foundry VTT v14, the Starfinder 2e system 1.7.2 or later and the SF2e Toolkit module, which holds the colors, fonts and chat card of the SF2e modules.
+
+## For developers
+
+- Macros and other modules can open and close a store. See [Macros](docs/WIKI.md#macros).
+- [Changelog](CHANGELOG.md).
+
+## License and credits
+
+- The code is under the GNU General Public License version 3.
+- The module ships no fonts or art of its own. [docs/ASSETS.md](docs/ASSETS.md) says where what you see comes from.

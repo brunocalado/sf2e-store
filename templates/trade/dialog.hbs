@@ -1,0 +1,12 @@
+<div class="trade-item">
+  <img src="{{img}}" alt="" width="48" height="48">
+  <strong>{{name}}</strong>
+</div>
+{{#if note}}<div class="trade-note sf-callout"><i class="fa-solid fa-circle-info" inert></i><span>{{note}}</span></div>{{/if}}
+<div class="trade-quantity">
+  <label class="sf-field"><span class="sf-label">Quantity</span>
+    <input type="number" class="sf-input" name="quantity" value="{{initial}}" min="1" max="{{max}}" step="1" autofocus>
+  </label>
+  {{#if per}}<span>x {{per}}</span>{{/if}}
+  <span class="trade-total">Total: <output name="total"></output> credits</span>
+</div>
