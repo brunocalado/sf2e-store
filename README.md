@@ -4,6 +4,8 @@ When the party goes shopping, the game stops while everyone looks up prices and 
 
 SF2e Store opens a shop window on the players' screens with the official Starfinder 2e equipment. They search, buy and sell from their own character, and the credits and items change on the sheet.
 
+![The store as a player sees it, with weapons, grades, prices, items on sale and the character's credits](docs/images/player-store.webp)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
 
 **[Read the user guide](docs/WIKI.md)**
@@ -19,6 +21,8 @@ When they buy, the credits leave the character and the item goes into the invent
 ### For the GM
 
 The GM chooses which store is open and shows it to everyone or to a single player. Changes to a store reach the players' windows right away.
+
+![The store as the GM sees it, with a price field and buttons to put each item on sale or hide it](docs/images/gm-store.webp)
 
 In each store, the GM can:
 

@@ -70,6 +70,8 @@ An item sold in several grades takes a single row. Choose the grade in the row's
 3. Set the quantity and check the total.
 4. Click **Buy** to confirm.
 
+![The purchase dialog, with the quantity and the total](images/buy-dialog.webp)
+
 The item goes into the inventory, the credits leave the character and a chat message records the purchase. If the character already has the same item in the same grade, the new one adds to its quantity. An item held in hand is not added to, so the new one gets its own entry.
 
 For a few items, the system asks a question first, such as which weapon a crystal goes in. Nothing is charged until the player answers. Closing the question without answering still buys the item, but without the choice.
@@ -83,6 +85,8 @@ If the GM closes the store while the player is setting the quantity, that window
 ## Selling
 
 The **My Inventory** tab lists what the character owns and the store buys.
+
+![The My Inventory tab, with what the store pays for each item the character owns](images/my-inventory.webp)
 
 1. Click **Sell** on the item.
 2. Set the quantity and check the total.
@@ -124,6 +128,8 @@ All of them sell items up to level 20, buy at half price and take 20% off items 
 
 The GM sees extra controls on each row. What you change is saved in the current store only, and players see it right away.
 
+![The store as the GM sees it, with a price field and buttons to put each item on sale or hide it](images/gm-store.webp)
+
 - To set a price, type it in the price field. It must be a whole number, 1 or more. It applies only to the grade selected in the row. Clear the field to go back to the normal price.
 - The tag button puts the item on sale, or ends the sale. Players see the old price crossed out next to the new one.
 - The eye button hides the item from players, or shows it again. You still see it in your list.
@@ -138,6 +144,8 @@ An item marked **No price** has no price in the compendium. Players do not see i
 ## Editing and creating stores
 
 Click **Edit** next to the list of stores. The editor opens on the current store.
+
+![The Store Editor, with the categories, rarities, maximum level and price settings of a store](images/store-editor.webp)
 
 | Field | What it does |
 |---|---|

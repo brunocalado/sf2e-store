@@ -13,3 +13,9 @@ in its `fonts/` folder.
 
 Equipment art comes from the sf2e system, and icons from the Font Awesome set that ships with
 Foundry. Both are referenced by path or class, never copied into the module.
+
+## Documentation images
+
+The files in `docs/images/` are screenshots of the module running in Foundry VTT, taken for the README
+and the wiki. They are not in the release zip. The equipment pictures they show come with
+the sf2e system and stay under its own terms.
