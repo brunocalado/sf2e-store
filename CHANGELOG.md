@@ -1,4 +1,4 @@
-# Unreleased
+# 0.0.1
 
 - [Added] Store window with the official Starfinder 2e equipment, by category, with search and level filter.
 - [Added] Buying with credits and selling at half price, straight from the character's inventory.
